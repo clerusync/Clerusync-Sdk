@@ -5,6 +5,15 @@ export interface ForexRequest {
   to: string;
 }
 
+export interface StockSearchOptions {
+  /** Search only the ticker or only the company name */
+  field?: "ticker" | "name";
+  /** Whole-value match instead of "contains" */
+  exact?: boolean;
+  /** Max results (default 20, max 100) */
+  limit?: number;
+}
+
 export class ClerusyncAPI {
   private apiKey: string;
   private baseURL: string;
@@ -44,6 +53,21 @@ export class ClerusyncAPI {
     return this._get("/stocks");
   }
 
+  /** Get price movements */
+  async getPriceMovement<T = any>(): Promise<T> {
+    return this._get("/pricemovement");
+  }
+
+  /** Get volume movements */
+  async getVolumeMovement<T = any>(): Promise<T> {
+    return this._get("/volumemovement");
+  }
+
+  /** Get market presence*/
+  async getMarketPresence<T = any>(): Promise<T> {
+    return this._get("/marketpresence");
+  }
+ 
   /** Get Forex data with AI explanation */
   async getForex<T = any>({ from, to }: ForexRequest): Promise<T> {
     if (!from || !to) throw new Error("Both 'from' and 'to' currencies are required");
@@ -61,4 +85,9 @@ export class ClerusyncAPI {
     if (!from || !to) throw new Error("Both 'from' and 'to' currencies are required");
     return this._get("/news", { from, to });
   }
+
+  /** Get market session */
+  async getMarketSessions<T = any>(): Promise<T> {
+    return this._get("/marketsession");
+  } 
 }

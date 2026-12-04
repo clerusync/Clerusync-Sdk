@@ -45,6 +45,34 @@ console.log(stocks);
 
 ---
 
+### Get Price Movements
+
+```js
+const pricemovement = await api.getPriceMovement();
+console.log(pricemovement);
+```
+
+---
+
+### Get Volume Movements
+
+```js
+const pricemovement = await api.getVolumeMovement();
+console.log(volumemovement);
+```
+
+---
+
+### Get Market Presence
+
+```js
+const marketpresence = await api.getMarketPresence();
+console.log("Market Presence:", marketpresence);
+```
+
+---
+
+
 ###  Get Forex + AI Insight
 
 ```js
@@ -72,6 +100,26 @@ console.log(news);
 
 ---
 
+### Get Market Session
+
+```js
+const marketsession = await api.getMarketSessions();
+console.log("Market Session:", marketsession);
+```
+
+---
+
+### Get Company Logo
+
+```js
+const result = await api.searchLogo("ticker or company name");
+console.log(result.results[0].ticker, result.results[0].logo);
+```
+
+---
+
+ 
+
 ## Functional Example
 
 ```js
@@ -83,6 +131,21 @@ const api = new ClerusyncAPI("YOUR_API_KEY");
   try {
     const stocks = await api.getStocks();
     console.log("Stocks:", stocks);
+
+    const pricemovement = await api.getPriceMovement();
+    console.log("Price Movement:", pricemovement);
+
+    const volumemovement = await api.getVolumeMovement();
+    console.log("Volume Movement:", volumemovement);
+
+    const marketpresence = await api.getMarketPresence();
+    console.log("Market Presence:", marketpresence);
+
+    const marketsession = await api.getMarketSessions();
+    console.log("Market Session:", marketsession);
+
+    const result = await api.searchLogo("ticker or company name");
+    console.log(result.results[0].ticker, result.results[0].logo);
 
     const forex = await api.getForex("currency_code_1", "currency_code_2");
     console.log("Forex:", forex);

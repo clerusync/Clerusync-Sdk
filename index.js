@@ -36,6 +36,27 @@ class ClerusyncAPI {
     return this._get("/stocks");
   }
 
+  /** Get price movements */
+  async getPriceMovement() {
+    return this._get("/pricemovement");
+  }
+
+  /** Get volume movements */
+  async getVolumeMovement() {
+    return this._get("/volumemovement");
+  }
+
+  /** Get market presence */
+  async getMarketPresence() {
+    return this._get("/marketpresence");
+  }
+
+  /** Get Search Logo */
+  async searchLogo(query) {
+    if (!query || !String(query).trim()) throw new Error("Enter Search");
+    return this._get("/logo", { q: String(query).trim() });
+  }
+  
   /** Get Forex data with AI explanation */
   async getForex(from, to) {
     if (!from || !to) throw new Error("Both 'from' and 'to' currencies are required");
@@ -53,6 +74,11 @@ class ClerusyncAPI {
     if (!from || !to) throw new Error("Both 'from' and 'to' currencies are required");
     return this._get("/news", { from, to });
   }
+
+  /** Get market session */
+  async getMarketSessions(){
+    return this._get("/marketsession");
+  } 
 }
 
 module.exports = ClerusyncAPI;
